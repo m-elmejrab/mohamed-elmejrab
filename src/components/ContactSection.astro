@@ -1,0 +1,47 @@
+---
+import Icons from './Icons.astro';
+import ObfuscatedEmail from './ObfuscatedEmail.astro';
+---
+
+<section id="contact" class="section section--alt">
+  <div class="container contact-box">
+    <span class="section-eyebrow">Contact</span>
+    <h2 class="section-title">Get In Touch</h2>
+    <p class="contact-desc">
+      Available for collaborative projects, game &amp; XR consulting, media production leadership, and
+      academic research discussions. Reach out directly via email or connect on LinkedIn.
+    </p>
+
+    <div class="contact-actions">
+      <ObfuscatedEmail variant="contact" />
+      <a
+        href="https://www.linkedin.com/in/mohamed-elmejrab/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--ghost"
+      >
+        <Icons name="linkedin" size={18} />
+        <span>Connect on LinkedIn</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-box {
+    max-width: 720px;
+    text-align: center;
+  }
+
+  .contact-desc {
+    margin: 0 auto 30px;
+    max-width: 58ch;
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+</style>

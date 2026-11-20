@@ -1,0 +1,354 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { getImage } from 'astro:assets';
+import '../styles/global.css';
+import Icons from '../components/Icons.astro';
+import personalPhoto from '../assets/images/PersonalPhoto.png';
+import { withBase } from '../utils/paths';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  canonicalPath?: string;
+}
+
+const {
+  title = 'Mohamed Elmejrab | Game Developer, Media Producer & VR Researcher',
+  description = 'Portfolio of Mohamed Elmejrab — Lead Game Developer (Tra Tani, ASTRU, Irty), TV Production Manager & Colorist, and PhD Researcher in Gamified VR Concerts at UCA.',
+  ogImage,
+  canonicalPath = '/',
+} = Astro.props;
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://mohamed-elmejrab.com';
+const canonicalUrl = `${siteUrl}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
+
+const defaultOgAsset = await getImage({ src: personalPhoto, format: 'webp', width: 926 });
+const resolvedOgImage = ogImage
+  ? ogImage.startsWith('http')
+    ? ogImage
+    : `${siteUrl}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`
+  : `${siteUrl}${defaultOgAsset.src}`;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Mohamed Elmejrab',
+  url: siteUrl,
+  sameAs: ['https://www.linkedin.com/in/mohamed-elmejrab/'],
+  jobTitle: 'Game Developer, Media Producer & PhD Researcher',
+  affiliation: {
+    '@type': 'CollegeOrUniversity',
+    name: 'University for the Creative Arts',
+  },
+  knowsAbout: [
+    'Game Development',
+    'Virtual Reality Concerts',
+    'Gamification',
+    'TV Production Management',
+    'Color Grading',
+  ],
+};
+
+const navItems = [
+  { label: 'Home', href: withBase('/#home'), id: 'home' },
+  { label: 'About', href: withBase('/#about'), id: 'about' },
+  { label: 'Work', href: withBase('/#work'), id: 'work' },
+  { label: 'PhD Research', href: withBase('/#research'), id: 'research' },
+  { label: 'Contact', href: withBase('/#contact'), id: 'contact' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+
+    <!-- Open Graph / Social Previews -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={resolvedOgImage} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <ClientRouter />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="navbar" id="top-nav">
+      <div class="container navbar-inner">
+        <a href={withBase('/#home')} class="nav-logo">
+          Mohamed <span class="nav-logo-accent">Elmejrab</span>
+        </a>
+
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links" id="nav-links">
+            {
+              navItems.map((item) => (
+                <li>
+                  <a href={item.href} data-section={item.id}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+
+        <button
+          type="button"
+          class="hamburger"
+          id="hamburger-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          <span class="icon-open"><Icons name="menu" size={24} /></span>
+          <span class="icon-close"><Icons name="close" size={24} /></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-copy">
+          &copy; <span id="copyright-year">{new Date().getFullYear()}</span> Mohamed Elmejrab. All rights reserved.
+        </p>
+        <p class="footer-note">Built with Astro · Game Development, Media Production &amp; VR Research</p>
+      </div>
+    </footer>
+
+    <style>
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        background-color: rgba(6, 3, 34, 0.82);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .navbar-inner {
+        height: 74px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .nav-logo {
+        font-family: var(--font-heading);
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--text-light);
+        letter-spacing: -0.01em;
+      }
+
+      .nav-logo:hover {
+        color: var(--text-light);
+      }
+
+      .nav-logo-accent {
+        color: var(--accent-primary);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        list-style: none;
+        gap: 28px;
+      }
+
+      .nav-links a {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        font-weight: 500;
+        padding: 6px 2px;
+        position: relative;
+      }
+
+      .nav-links a::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--accent-primary);
+        transition: width 0.25s ease;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--text-light);
+      }
+
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        width: 100%;
+      }
+
+      .hamburger {
+        display: none;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-sm);
+        color: var(--text-light);
+        width: 42px;
+        height: 42px;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .hamburger .icon-close {
+        display: none;
+      }
+
+      .hamburger[aria-expanded='true'] .icon-open {
+        display: none;
+      }
+
+      .hamburger[aria-expanded='true'] .icon-close {
+        display: inline-flex;
+      }
+
+      .site-footer {
+        background-color: var(--bg-secondary);
+        border-top: 1px solid var(--border-subtle);
+        padding: 32px 0;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .footer-copy,
+      .footer-note {
+        font-size: 0.9rem;
+        color: var(--text-dim);
+      }
+
+      @media (max-width: 768px) {
+        .hamburger {
+          display: inline-flex;
+        }
+
+        .nav-links {
+          position: fixed;
+          top: 74px;
+          right: -100%;
+          width: 100%;
+          height: calc(100dvh - 74px);
+          flex-direction: column;
+          justify-content: center;
+          gap: 32px;
+          background-color: rgba(4, 2, 25, 0.98);
+          transition: right 0.35s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .nav-links.is-open {
+          right: 0;
+        }
+
+        .nav-links a {
+          font-size: 1.35rem;
+        }
+      }
+    </style>
+
+    <script>
+      function initLayoutControls() {
+        const yearEl = document.getElementById('copyright-year');
+        if (yearEl) {
+          yearEl.textContent = String(new Date().getFullYear());
+        }
+
+        const hamburger = document.getElementById('hamburger-btn');
+        const navLinks = document.getElementById('nav-links');
+
+        if (hamburger && navLinks && hamburger.dataset.bound !== 'true') {
+          hamburger.dataset.bound = 'true';
+
+          const setMenuState = (open: boolean) => {
+            navLinks.classList.toggle('is-open', open);
+            hamburger.setAttribute('aria-expanded', String(open));
+            document.body.style.overflow = open ? 'hidden' : '';
+          };
+
+          hamburger.addEventListener('click', () => {
+            const isOpen = hamburger.getAttribute('aria-expanded') === 'true';
+            setMenuState(!isOpen);
+          });
+
+          navLinks.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => setMenuState(false));
+          });
+
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && hamburger.getAttribute('aria-expanded') === 'true') {
+              setMenuState(false);
+              hamburger.focus();
+            }
+          });
+        }
+
+        // Active section highlighting with IntersectionObserver
+        const sections = document.querySelectorAll<HTMLElement>('section[id]');
+        const navAnchors = document.querySelectorAll<HTMLAnchorElement>('.nav-links a[data-section]');
+
+        if (sections.length > 0 && navAnchors.length > 0) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const id = entry.target.getAttribute('id');
+                navAnchors.forEach((a) => {
+                  a.classList.toggle('active', a.dataset.section === id);
+                });
+              });
+            },
+            { rootMargin: '-35% 0px -55% 0px' }
+          );
+
+          sections.forEach((section) => observer.observe(section));
+        }
+      }
+
+      initLayoutControls();
+      document.addEventListener('astro:after-swap', initLayoutControls);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,118 @@
+---
+import Icons from './Icons.astro';
+
+export interface Props {
+  variant?: 'hero' | 'contact';
+}
+
+const { variant = 'contact' } = Astro.props;
+// Character codes for the email so scrapers scanning raw HTML do not find a plain mailto: or address string.
+// mohamed.elmejrab@gmail.com
+const userCodes = [109, 111, 104, 97, 109, 101, 100, 46, 101, 108, 109, 101, 106, 114, 97, 98];
+const domainCodes = [103, 109, 97, 105, 108, 46, 99, 111, 109];
+---
+
+<div
+  class={`email-action email-action--${variant}`}
+  data-u={JSON.stringify(userCodes)}
+  data-d={JSON.stringify(domainCodes)}
+>
+  <button type="button" class="btn btn--primary email-copy-btn" aria-label="Copy email address to clipboard">
+    <Icons name="copy" size={18} />
+    <span class="email-copy-label">Copy Email</span>
+  </button>
+
+  <button type="button" class="btn btn--ghost email-send-btn" aria-label="Open default email client">
+    <Icons name="email" size={18} />
+    <span>Open Mail App</span>
+  </button>
+
+  <span class="email-status" role="status" aria-live="polite"></span>
+</div>
+
+<style>
+  .email-action {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .email-status {
+    font-size: 0.9rem;
+    color: var(--accent-hover);
+    min-height: 1.4em;
+    width: 100%;
+    text-align: center;
+  }
+
+  .email-action--hero .email-status {
+    display: none;
+  }
+
+  .email-action--hero .email-status.is-visible {
+    display: block;
+  }
+</style>
+
+<script>
+  function decodeCodes(attr: string | null): string {
+    if (!attr) return '';
+    try {
+      const codes = JSON.parse(attr) as number[];
+      return String.fromCharCode(...codes);
+    } catch {
+      return '';
+    }
+  }
+
+  function initObfuscatedEmails() {
+    document.querySelectorAll<HTMLElement>('.email-action').forEach((wrapper) => {
+      if (wrapper.dataset.bound === 'true') return;
+      wrapper.dataset.bound = 'true';
+
+      const getEmail = () => {
+        const u = decodeCodes(wrapper.getAttribute('data-u'));
+        const d = decodeCodes(wrapper.getAttribute('data-d'));
+        return u && d ? `${u}@${d}` : '';
+      };
+
+      const copyBtn = wrapper.querySelector<HTMLButtonElement>('.email-copy-btn');
+      const copyLabel = wrapper.querySelector<HTMLElement>('.email-copy-label');
+      const sendBtn = wrapper.querySelector<HTMLButtonElement>('.email-send-btn');
+      const status = wrapper.querySelector<HTMLElement>('.email-status');
+
+      copyBtn?.addEventListener('click', async () => {
+        const email = getEmail();
+        if (!email) return;
+
+        try {
+          await navigator.clipboard.writeText(email);
+          if (copyLabel) copyLabel.textContent = 'Copied!';
+          if (status) {
+            status.textContent = `${email} copied to clipboard.`;
+            status.classList.add('is-visible');
+          }
+          window.setTimeout(() => {
+            if (copyLabel) copyLabel.textContent = 'Copy Email';
+          }, 2400);
+        } catch {
+          if (status) {
+            status.textContent = `Email: ${email}`;
+            status.classList.add('is-visible');
+          }
+        }
+      });
+
+      sendBtn?.addEventListener('click', () => {
+        const email = getEmail();
+        if (!email) return;
+        window.location.href = `mailto:${email}`;
+      });
+    });
+  }
+
+  initObfuscatedEmails();
+  document.addEventListener('astro:after-swap', initObfuscatedEmails);
+</script>

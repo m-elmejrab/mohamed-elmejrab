@@ -1,0 +1,165 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Icons from './Icons.astro';
+import { withBase } from '../utils/paths';
+
+export interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, category, discipline, role, summary, cover, coverAlt, metrics } = project.data;
+const projectUrl = withBase(`/projects/${project.id}`);
+---
+
+<article class="project-card" data-category={category} data-discipline={discipline.toLowerCase()}>
+  <a href={projectUrl} class="card-media" aria-label={`View ${title} case study`}>
+    <Image
+      src={cover}
+      alt={coverAlt}
+      widths={[360, 460]}
+      sizes="(max-width: 768px) 100vw, 360px"
+      format="webp"
+      class="card-img"
+    />
+    <span class="card-badge">{discipline}</span>
+  </a>
+
+  <div class="card-body">
+    <span class="card-role">{role}</span>
+    <h3>
+      <a href={projectUrl}>{title}</a>
+    </h3>
+    <p class="card-summary">{summary}</p>
+
+    {
+      metrics.length > 0 && (
+        <ul class="card-metrics" aria-label="Key project highlights">
+          {metrics.slice(0, 3).map((metric) => (
+            <li class="pill">{metric}</li>
+          ))}
+        </ul>
+      )
+    }
+
+    <a href={projectUrl} class="card-cta">
+      Read Case Study <Icons name="arrow-right" size={16} />
+    </a>
+  </div>
+</article>
+
+<style>
+  .project-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  }
+
+  .project-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--border-accent);
+    background-color: var(--bg-surface-hover);
+  }
+
+  .project-card.is-hidden {
+    display: none;
+  }
+
+  .card-media {
+    position: relative;
+    display: block;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: var(--bg-secondary);
+  }
+
+  .card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+
+  .project-card:hover .card-img {
+    transform: scale(1.04);
+  }
+
+  .card-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(6, 3, 34, 0.85);
+    backdrop-filter: blur(6px);
+    color: var(--text-light);
+    border: 1px solid var(--border-subtle);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .card-body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .card-role {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+
+  .card-body h3 {
+    font-size: 1.32rem;
+    margin-bottom: 10px;
+  }
+
+  .card-body h3 a {
+    color: var(--text-light);
+  }
+
+  .card-body h3 a:hover {
+    color: var(--accent-primary);
+  }
+
+  .card-summary {
+    font-size: 0.96rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    flex-grow: 1;
+  }
+
+  .card-metrics {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  .card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.94rem;
+    color: var(--accent-primary);
+    margin-top: auto;
+  }
+
+  .card-cta:hover {
+    color: var(--accent-hover);
+  }
+</style>

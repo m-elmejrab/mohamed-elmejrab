@@ -1,0 +1,100 @@
+---
+import Icons from './Icons.astro';
+---
+
+<section id="research" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow"><Icons name="graduation" size={16} /> PhD Research</span>
+      <h2 class="section-title">The Future of Live Music in Virtual Spaces</h2>
+      <p class="section-subtitle">
+        Doctoral research at the <strong>University for the Creative Arts (UCA)</strong> investigating how
+        gamifying virtual reality (VR) concerts transforms audience experience, presence, and engagement.
+      </p>
+    </div>
+
+    <div class="research-grid">
+      <article class="research-card research-card--primary">
+        <span class="pill pill--accent">Core Doctoral Inquiry</span>
+        <h3>Gamifying VR Concerts &amp; Audience Experience</h3>
+        <p>
+          Virtual concerts often treat spectators as passive cameras watching an avatar on a stage. My PhD
+          explores how deliberate game-design mechanics—spatial agency, interactive feedback loops, and
+          participatory dynamics—reshape emotional resonance and social presence during live music in VR.
+        </p>
+        <ul class="research-tags">
+          <li class="pill">Virtual Reality (VR)</li>
+          <li class="pill">Gamification</li>
+          <li class="pill">Live Music in Digital Spaces</li>
+          <li class="pill">Audience Experience</li>
+        </ul>
+      </article>
+
+      <article class="research-card">
+        <span class="pill">Why This Intersection Matters</span>
+        <h3>Practice-Led Cross-Pollination</h3>
+        <p>
+          This research synthesizes years of hands-on experience shipping mobile game systems (<em>Tra Tani</em>,
+          <em>ASTRU</em>) with real-world broadcast direction and visual atmosphere (<em>Marionette</em>,
+          <em>Masaha</em>)—bridging technical interactivity with cinematic production craft.
+        </p>
+      </article>
+
+      <article class="research-card">
+        <span class="pill">Affiliation</span>
+        <h3>University for the Creative Arts (UCA)</h3>
+        <p>
+          Open to academic collaborations, industry XR prototypes, guest talks, and interdisciplinary
+          conversations around immersive live performance and playful digital spaces.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .research-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 24px;
+  }
+
+  .research-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .research-card--primary {
+    border-color: var(--border-accent);
+    background: linear-gradient(145deg, rgba(224, 142, 69, 0.08), var(--bg-surface));
+  }
+
+  .research-card h3 {
+    font-size: 1.32rem;
+  }
+
+  .research-card p {
+    font-size: 0.98rem;
+  }
+
+  .research-tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+
+  @media (max-width: 960px) {
+    .research-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

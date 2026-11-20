@@ -1,0 +1,101 @@
+---
+import Icons from './Icons.astro';
+
+export interface Props {
+  videoId: string;
+  title: string;
+}
+
+const { videoId, title } = Astro.props;
+const thumbnailUrl = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+---
+
+<div class="yt-facade" data-video-id={videoId} data-video-title={title}>
+  <img src={thumbnailUrl} alt={`${title} video thumbnail`} loading="lazy" decoding="async" width="480" height="360" />
+  <button type="button" class="yt-play-btn" aria-label={`Play ${title} video`}>
+    <Icons name="play" size={32} />
+  </button>
+</div>
+
+<style>
+  .yt-facade {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: #000;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .yt-facade img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.88;
+    transition: opacity 0.25s ease, transform 0.35s ease;
+  }
+
+  .yt-facade:hover img {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+
+  .yt-play-btn {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    background: rgba(6, 3, 34, 0.85);
+    color: var(--accent-primary);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .yt-facade:hover .yt-play-btn {
+    background: var(--accent-primary);
+    color: var(--bg-primary);
+    transform: scale(1.08);
+  }
+
+  .yt-facade :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>
+
+<script>
+  function initYouTubeFacades() {
+    document.querySelectorAll<HTMLElement>('.yt-facade').forEach((el) => {
+      if (el.dataset.bound === 'true') return;
+      el.dataset.bound = 'true';
+
+      const btn = el.querySelector<HTMLButtonElement>('.yt-play-btn');
+      btn?.addEventListener('click', () => {
+        const videoId = el.dataset.videoId;
+        const videoTitle = el.dataset.videoTitle || 'Project video';
+        if (!videoId) return;
+
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+        iframe.title = videoTitle;
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+
+        el.innerHTML = '';
+        el.appendChild(iframe);
+      });
+    });
+  }
+
+  initYouTubeFacades();
+  document.addEventListener('astro:after-swap', initYouTubeFacades);
+</script>

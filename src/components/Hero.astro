@@ -1,0 +1,204 @@
+---
+import Icons from './Icons.astro';
+import ObfuscatedEmail from './ObfuscatedEmail.astro';
+import { withBase } from '../utils/paths';
+---
+
+<section id="home" class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-badges">
+      <span class="pill pill--accent"><Icons name="gamepad" size={14} /> Lead Game Developer</span>
+      <span class="pill"><Icons name="film" size={14} /> TV Producer &amp; Colorist</span>
+      <span class="pill"><Icons name="graduation" size={14} /> PhD Researcher · UCA</span>
+    </div>
+
+    <h1>Mohamed Elmejrab</h1>
+
+    <p class="hero-lead">
+      Game Developer, Media Producer &amp; VR Researcher building meaningful interactive experiences,
+      broadcast storytelling, and the future of gamified live music in virtual spaces.
+    </p>
+
+    <div class="hero-ctas">
+      <a href={withBase('/#work')} class="btn btn--primary">
+        Explore Selected Work <Icons name="arrow-right" size={18} />
+      </a>
+      <a href={withBase('/#research')} class="btn btn--ghost">
+        PhD Research <Icons name="graduation" size={18} />
+      </a>
+    </div>
+
+    <div class="hero-connect">
+      <a
+        href="https://www.linkedin.com/in/mohamed-elmejrab/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--ghost"
+        aria-label="Connect on LinkedIn"
+      >
+        <Icons name="linkedin" size={18} />
+        <span>LinkedIn</span>
+      </a>
+      <ObfuscatedEmail variant="hero" />
+    </div>
+
+    <div class="hero-stats" aria-label="Career highlights">
+      <div class="stat-item">
+        <span class="stat-value">#1</span>
+        <span class="stat-label">Most Downloaded Libyan Game (Tra Tani)</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">35+</span>
+        <span class="stat-label">TV &amp; Web Episodes Produced or Graded</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">PhD</span>
+        <span class="stat-label">Gamifying VR Concerts at UCA</span>
+      </div>
+    </div>
+  </div>
+
+  <a href={withBase('/#about')} class="scroll-down" aria-label="Scroll to About section">
+    <Icons name="arrow-down" size={24} />
+  </a>
+</section>
+
+<style>
+  .hero {
+    min-height: 100svh;
+    padding: 120px 0 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    inset: -20% -10% auto;
+    height: 620px;
+    background:
+      radial-gradient(circle at 25% 30%, rgba(224, 142, 69, 0.16), transparent 55%),
+      radial-gradient(circle at 75% 20%, rgba(78, 92, 230, 0.18), transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 880px;
+    text-align: center;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.4rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+  }
+
+  .hero-lead {
+    font-size: clamp(1.08rem, 2vw, 1.28rem);
+    color: var(--text-muted);
+    max-width: 68ch;
+    margin: 0 auto 32px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .hero-connect {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding: 22px;
+    border-radius: var(--radius-md);
+    background: rgba(11, 8, 48, 0.72);
+    border: 1px solid var(--border-subtle);
+    backdrop-filter: blur(8px);
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px 10px;
+  }
+
+  .stat-value {
+    font-family: var(--font-heading);
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+  }
+
+  .stat-label {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .scroll-down {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-muted);
+    padding: 8px;
+    animation: bounce 2.2s infinite;
+  }
+
+  @keyframes bounce {
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+      transform: translate(-50%, 0);
+    }
+    40% {
+      transform: translate(-50%, -10px);
+    }
+    60% {
+      transform: translate(-50%, -5px);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      padding-top: 108px;
+    }
+
+    .hero-stats {
+      grid-template-columns: 1fr;
+      text-align: left;
+    }
+
+    .scroll-down {
+      display: none;
+    }
+  }
+</style>

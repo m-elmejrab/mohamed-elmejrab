@@ -1,0 +1,136 @@
+---
+import { Image } from 'astro:assets';
+import personalPhoto from '../assets/images/PersonalPhoto.png';
+---
+
+<section id="about" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">About Me</span>
+      <h2 class="section-title">Bridging Interactive Systems, Broadcast Storytelling &amp; Academic Research</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-photo-wrap">
+        <Image
+          src={personalPhoto}
+          alt="Portrait of Mohamed Elmejrab"
+          widths={[360, 463]}
+          sizes="(max-width: 900px) 320px, 360px"
+          format="webp"
+          class="about-photo"
+        />
+      </div>
+
+      <div class="about-copy">
+        <p>
+          Mohamed Elmejrab is a creative professional working across game development, television production,
+          post-production color grading, and virtual reality research. With a focus on meaningful, engaging
+          work, he has contributed to Libyan media and game projects that reached wide audiences and sparked
+          positive conversations.
+        </p>
+        <p>
+          In game development, he served as Lead Developer on <strong>Tra Tani</strong>, <strong>ASTRU</strong>, and
+          <strong>Irty – My Heritage</strong>, programming gameplay mechanics, physics, UI, and mentoring junior
+          developers. <em>Tra Tani</em> remains the most downloaded Libyan-developed game to date.
+        </p>
+        <p>
+          As a Production Manager, he led the 10-episode Libyan TV drama <strong>Marionette</strong> (55+ cast and
+          crew delivered in 42 days on time and within budget) and the award-winning COVID-19 awareness film
+          <strong>A New Reality</strong>. As a Colorist, he crafted cohesive visual identities for talk shows
+          including <strong>Masaha</strong> and <strong>Alash?! Studio</strong>.
+        </p>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <h3>Game Development</h3>
+            <p>Gameplay architecture, physics puzzles, mobile release pipelines &amp; team leadership.</p>
+          </div>
+          <div class="pillar-card">
+            <h3>Media &amp; Color</h3>
+            <p>End-to-end TV production logistics, scheduling &amp; multi-camera color grading.</p>
+          </div>
+          <div class="pillar-card">
+            <h3>XR &amp; PhD Research</h3>
+            <p>Investigating audience immersion &amp; gamification in live virtual reality concerts.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 340px) 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .about-photo-wrap {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .about-photo {
+    width: 100%;
+    aspect-ratio: 463 / 600;
+    object-fit: cover;
+  }
+
+  .about-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 68ch;
+  }
+
+  .about-copy strong {
+    color: var(--text-light);
+    font-weight: 600;
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+
+  .pillar-card {
+    padding: 16px;
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .pillar-card h3 {
+    font-size: 1rem;
+    color: var(--accent-primary);
+    margin-bottom: 6px;
+  }
+
+  .pillar-card p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 900px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-photo-wrap {
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .pillars-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,135 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectCard from './ProjectCard.astro';
+
+export interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+const sorted = [...projects].sort((a, b) => a.data.order - b.data.order);
+
+const filters = [
+  { id: 'all', label: 'All Projects' },
+  { id: 'game', label: 'Game Development' },
+  { id: 'media', label: 'TV & Media' },
+  { id: 'color grading', label: 'Color Grading' },
+];
+---
+
+<section id="work" class="section section--alt">
+  <div class="container">
+    <div class="showcase-top">
+      <div class="section-header" style="margin-bottom: 0;">
+        <span class="section-eyebrow">Selected Work</span>
+        <h2 class="section-title">Games, Television &amp; Post-Production</h2>
+        <p class="section-subtitle">
+          Explore case studies across mobile game leadership, TV production management, and color grading.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter projects by discipline">
+        {
+          filters.map((f, idx) => (
+            <button
+              type="button"
+              class={`filter-btn ${idx === 0 ? 'is-active' : ''}`}
+              data-filter={f.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              {f.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="project-grid" id="project-grid">
+      {sorted.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .showcase-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-btn {
+    font-family: var(--font-heading);
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .filter-btn:hover {
+    color: var(--text-light);
+    border-color: var(--border-accent);
+  }
+
+  .filter-btn.is-active {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: var(--bg-primary);
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 26px;
+  }
+</style>
+
+<script>
+  function initProjectFilters() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+    const cards = document.querySelectorAll<HTMLElement>('#project-grid .project-card');
+    if (buttons.length === 0 || cards.length === 0) return;
+
+    buttons.forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter || 'all';
+
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+
+        cards.forEach((card) => {
+          const category = card.dataset.category || '';
+          const discipline = card.dataset.discipline || '';
+          const show =
+            filter === 'all' ||
+            category === filter ||
+            discipline === filter;
+
+          card.classList.toggle('is-hidden', !show);
+        });
+      });
+    });
+  }
+
+  initProjectFilters();
+  document.addEventListener('astro:after-swap', initProjectFilters);
+</script>

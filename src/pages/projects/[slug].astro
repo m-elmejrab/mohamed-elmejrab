@@ -1,0 +1,357 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icons from '../../components/Icons.astro';
+import YouTubeFacade from '../../components/YouTubeFacade.astro';
+import { withBase } from '../../utils/paths';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  const sorted = [...projects].sort((a, b) => a.data.order - b.data.order);
+
+  return sorted.map((project, index) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      prevProject: sorted[(index - 1 + sorted.length) % sorted.length],
+      nextProject: sorted[(index + 1) % sorted.length],
+    },
+  }));
+}
+
+const { project, prevProject, nextProject } = Astro.props;
+const { Content } = await render(project);
+const { title, subtitle, discipline, role, summary, cover, coverAlt, metrics, tools, youtubeId, links } =
+  project.data;
+
+const ogAsset = await getImage({ src: cover, format: 'webp', width: 900 });
+---
+
+<BaseLayout
+  title={`${title} | Mohamed Elmejrab`}
+  description={summary}
+  ogImage={ogAsset.src}
+  canonicalPath={`/projects/${project.id}`}
+>
+  <article class="case-study">
+    <div class="container">
+      <a href={withBase('/#work')} class="back-link">
+        <Icons name="arrow-left" size={18} />
+        <span>Back to Selected Work</span>
+      </a>
+
+      <header class="case-header">
+        <div class="case-meta">
+          <div class="case-badges">
+            <span class="pill pill--accent">{discipline}</span>
+            <span class="pill">Role: {role}</span>
+          </div>
+
+          <h1>{title}</h1>
+          {subtitle && <p class="case-subtitle">{subtitle}</p>}
+
+          {
+            metrics.length > 0 && (
+              <ul class="case-metrics" aria-label="Project impact highlights">
+                {metrics.map((m) => (
+                  <li class="pill">{m}</li>
+                ))}
+              </ul>
+            )
+          }
+
+          {
+            links.length > 0 && (
+              <div class="case-links">
+                {links.map((link) => (
+                  <a href={link.url} target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+                    <Icons name={link.icon} size={18} />
+                    <span>{link.label}</span>
+                  </a>
+                ))}
+              </div>
+            )
+          }
+        </div>
+
+        <div class="case-poster">
+          <Image
+            src={cover}
+            alt={coverAlt}
+            widths={[360, 460]}
+            sizes="(max-width: 900px) 320px, 380px"
+            format="webp"
+            class="poster-img"
+          />
+        </div>
+      </header>
+
+      {
+        youtubeId && (
+          <section class="case-video" aria-label="Project video preview">
+            <h2>Video Preview</h2>
+            <YouTubeFacade videoId={youtubeId} title={title} />
+          </section>
+        )
+      }
+
+      <div class="case-body-layout">
+        <div class="case-prose">
+          <Content />
+        </div>
+
+        <aside class="case-sidebar">
+          <div class="sidebar-card">
+            <h3>Project Snapshot</h3>
+            <dl class="snapshot-list">
+              <div>
+                <dt>Discipline</dt>
+                <dd>{discipline}</dd>
+              </div>
+              <div>
+                <dt>My Role</dt>
+                <dd>{role}</dd>
+              </div>
+              {
+                tools.length > 0 && (
+                  <div>
+                    <dt>Focus &amp; Skills</dt>
+                    <dd class="snapshot-tags">
+                      {tools.map((tool) => (
+                        <span class="pill">{tool}</span>
+                      ))}
+                    </dd>
+                  </div>
+                )
+              }
+            </dl>
+          </div>
+        </aside>
+      </div>
+
+      <nav class="case-pagination" aria-label="More projects">
+        <a href={withBase(`/projects/${prevProject.id}`)} class="page-card">
+          <span class="page-dir"><Icons name="arrow-left" size={16} /> Previous Project</span>
+          <strong>{prevProject.data.title}</strong>
+        </a>
+        <a href={withBase(`/projects/${nextProject.id}`)} class="page-card page-card--next">
+          <span class="page-dir">Next Project <Icons name="arrow-right" size={16} /></span>
+          <strong>{nextProject.data.title}</strong>
+        </a>
+      </nav>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .case-study {
+    padding: 112px 0 84px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 28px;
+  }
+
+  .back-link:hover {
+    color: var(--accent-primary);
+  }
+
+  .case-header {
+    display: grid;
+    grid-template-columns: 1fr minmax(240px, 340px);
+    gap: 44px;
+    align-items: center;
+    margin-bottom: 56px;
+  }
+
+  .case-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .case-meta h1 {
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    margin-bottom: 12px;
+  }
+
+  .case-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .case-metrics {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 26px;
+  }
+
+  .case-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .case-poster {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .poster-img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+
+  .case-video {
+    margin-bottom: 56px;
+  }
+
+  .case-video h2 {
+    font-size: 1.45rem;
+    margin-bottom: 16px;
+  }
+
+  .case-body-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 44px;
+    align-items: start;
+    margin-bottom: 64px;
+  }
+
+  .case-prose {
+    max-width: 66ch;
+  }
+
+  .case-prose :global(h2) {
+    font-size: 1.55rem;
+    margin: 28px 0 12px;
+    color: var(--text-light);
+  }
+
+  .case-prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .case-prose :global(p) {
+    margin-bottom: 16px;
+    color: var(--text-muted);
+  }
+
+  .case-prose :global(strong) {
+    color: var(--text-light);
+  }
+
+  .sidebar-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 24px;
+  }
+
+  .sidebar-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 16px;
+    color: var(--accent-primary);
+  }
+
+  .snapshot-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .snapshot-list dt {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+  }
+
+  .snapshot-list dd {
+    color: var(--text-light);
+    font-weight: 500;
+  }
+
+  .snapshot-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .case-pagination {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 32px;
+  }
+
+  .page-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .page-card:hover {
+    border-color: var(--border-accent);
+    transform: translateY(-2px);
+  }
+
+  .page-card--next {
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  .page-dir {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.84rem;
+    color: var(--text-dim);
+  }
+
+  .page-card strong {
+    color: var(--text-light);
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+  }
+
+  @media (max-width: 900px) {
+    .case-header,
+    .case-body-layout,
+    .case-pagination {
+      grid-template-columns: 1fr;
+    }
+
+    .case-poster {
+      max-width: 340px;
+    }
+
+    .page-card--next {
+      text-align: left;
+      align-items: flex-start;
+    }
+  }
+</style>
