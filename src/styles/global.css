@@ -1,13 +1,15 @@
 :root {
-  --bg-primary: #060322;
-  --bg-secondary: #040219;
-  --bg-surface: #0b0830;
-  --bg-surface-hover: #110d42;
-  --border-subtle: rgba(255, 255, 255, 0.09);
-  --border-accent: rgba(224, 142, 69, 0.4);
+  /* User Palette (in order of importance): #E08E45, #060322, #03204F, #040219, #050C38 */
   --accent-primary: #e08e45;
-  --accent-hover: #f0a45e;
+  --accent-hover: #eba362;
   --accent-soft: rgba(224, 142, 69, 0.14);
+  --bg-primary: #060322;
+  --bg-elevated: #03204f;
+  --bg-secondary: #040219;
+  --bg-surface: #050c38;
+  --bg-surface-hover: #03204f;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-accent: rgba(224, 142, 69, 0.45);
   --text-light: #f4f4f7;
   --text-muted: #b8b8cc;
   --text-dim: #8a8aa3;
@@ -185,13 +187,13 @@ img {
 }
 
 .btn--ghost {
-  background-color: rgba(255, 255, 255, 0.04);
+  background-color: rgba(5, 12, 56, 0.72);
   color: var(--text-light);
   border-color: var(--border-subtle);
 }
 
 .btn--ghost:hover {
-  background-color: rgba(255, 255, 255, 0.09);
+  background-color: var(--bg-elevated);
   border-color: var(--border-accent);
   color: var(--text-light);
   transform: translateY(-2px);
@@ -205,7 +207,7 @@ img {
   font-weight: 500;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(3, 32, 79, 0.55);
   border: 1px solid var(--border-subtle);
   color: var(--text-muted);
 }

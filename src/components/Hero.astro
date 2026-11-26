@@ -1,18 +1,11 @@
 ---
 import Icons from './Icons.astro';
-import ObfuscatedEmail from './ObfuscatedEmail.astro';
 import { withBase } from '../utils/paths';
 ---
 
 <section id="home" class="hero">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="container hero-inner">
-    <div class="hero-badges">
-      <span class="pill pill--accent"><Icons name="gamepad" size={14} /> Lead Game Developer</span>
-      <span class="pill"><Icons name="film" size={14} /> TV Producer &amp; Colorist</span>
-      <span class="pill"><Icons name="graduation" size={14} /> PhD Researcher · UCA</span>
-    </div>
-
     <h1>Mohamed Elmejrab</h1>
 
     <p class="hero-lead">
@@ -27,20 +20,6 @@ import { withBase } from '../utils/paths';
       <a href={withBase('/#research')} class="btn btn--ghost">
         PhD Research <Icons name="graduation" size={18} />
       </a>
-    </div>
-
-    <div class="hero-connect">
-      <a
-        href="https://www.linkedin.com/in/mohamed-elmejrab/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn--ghost"
-        aria-label="Connect on LinkedIn"
-      >
-        <Icons name="linkedin" size={18} />
-        <span>LinkedIn</span>
-      </a>
-      <ObfuscatedEmail variant="hero" />
     </div>
 
     <div class="hero-stats" aria-label="Career highlights">
@@ -77,11 +56,10 @@ import { withBase } from '../utils/paths';
 
   .hero-glow {
     position: absolute;
-    inset: -20% -10% auto;
-    height: 620px;
+    inset: 0;
     background:
-      radial-gradient(circle at 25% 30%, rgba(224, 142, 69, 0.16), transparent 55%),
-      radial-gradient(circle at 75% 20%, rgba(78, 92, 230, 0.18), transparent 50%);
+      radial-gradient(ellipse 70% 55% at 22% 20%, rgba(224, 142, 69, 0.16), transparent 65%),
+      radial-gradient(ellipse 75% 60% at 78% 25%, rgba(3, 32, 79, 0.65), transparent 70%);
     pointer-events: none;
     z-index: 0;
   }
@@ -91,14 +69,6 @@ import { withBase } from '../utils/paths';
     z-index: 1;
     max-width: 880px;
     text-align: center;
-  }
-
-  .hero-badges {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 24px;
   }
 
   .hero h1 {
@@ -119,16 +89,7 @@ import { withBase } from '../utils/paths';
     flex-wrap: wrap;
     justify-content: center;
     gap: 14px;
-    margin-bottom: 20px;
-  }
-
-  .hero-connect {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 48px;
+    margin-bottom: 44px;
   }
 
   .hero-stats {
@@ -137,7 +98,7 @@ import { withBase } from '../utils/paths';
     gap: 16px;
     padding: 22px;
     border-radius: var(--radius-md);
-    background: rgba(11, 8, 48, 0.72);
+    background: rgba(5, 12, 56, 0.78);
     border: 1px solid var(--border-subtle);
     backdrop-filter: blur(8px);
   }

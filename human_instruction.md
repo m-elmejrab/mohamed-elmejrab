@@ -46,7 +46,7 @@ After a few seconds, PowerShell will display:
    - **Project Filters:** Click `All Projects`, `Game Development`, `TV & Media`, and `Color Grading` to verify cards filter smoothly.
    - **Case Studies:** Click any project card (e.g., *Tra Tani*, *Marionette*, *ASTRU*, *Masaha*) to open its dedicated page (`/projects/tra-tani`, etc.), test the **Video Preview** play button, and check store/watch links.
    - **PhD Research Section:** Review the UCA PhD research spotlight section.
-   - **Email Button (Anti-Spam):** Click **Copy Email** (should copy `mohamed.elmejrab@gmail.com` and show a confirmation message) and **Open Mail App**.
+   - **Email Button (Anti-Spam):** In the Contact section at the bottom, click **Send Email** (it should open your email app addressed to `mohamed.elmejrab@gmail.com`).
    - **Mobile View:** Press `F12` in Chrome/Edge → click the small **phone/tablet icon** (top-left of DevTools) → verify the mobile hamburger menu opens and closes cleanly.
 3. When done testing, go back to PowerShell and press **`Ctrl + C`** to stop the server.
 

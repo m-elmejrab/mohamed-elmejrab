@@ -139,7 +139,6 @@ const navItems = [
         <p class="footer-copy">
           &copy; <span id="copyright-year">{new Date().getFullYear()}</span> Mohamed Elmejrab. All rights reserved.
         </p>
-        <p class="footer-note">Built with Astro · Game Development, Media Production &amp; VR Research</p>
       </div>
     </footer>
 
@@ -249,14 +248,12 @@ const navItems = [
 
       .footer-inner {
         display: flex;
-        flex-wrap: wrap;
         align-items: center;
-        justify-content: space-between;
-        gap: 12px;
+        justify-content: center;
+        text-align: center;
       }
 
-      .footer-copy,
-      .footer-note {
+      .footer-copy {
         font-size: 0.9rem;
         color: var(--text-dim);
       }

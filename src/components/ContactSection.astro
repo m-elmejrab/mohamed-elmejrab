@@ -13,7 +13,7 @@ import ObfuscatedEmail from './ObfuscatedEmail.astro';
     </p>
 
     <div class="contact-actions">
-      <ObfuscatedEmail variant="contact" />
+      <ObfuscatedEmail />
       <a
         href="https://www.linkedin.com/in/mohamed-elmejrab/"
         target="_blank"
@@ -40,8 +40,9 @@ import ObfuscatedEmail from './ObfuscatedEmail.astro';
 
   .contact-actions {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
   }
 </style>
