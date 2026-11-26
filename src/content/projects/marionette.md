@@ -28,7 +28,7 @@ links:
 
 ## Role & Execution
 
-As **Production Manager**, I oversaw the entire production process of the 10-episode series, leading a team of over 55 cast and crew members. Despite the logistical and security complexities of filming in Libya, I delivered the full series on time and within budget—completing principal photography in just 42 days.
+As **Production Manager**, I oversaw the entire production process of the 10-episode series, leading a team of over 55 cast and crew members. Despite the logistical and security complexities of filming in Libya, I delivered the full series on time and within budget, completing principal photography in just 42 days.
 
 ## Reach
 

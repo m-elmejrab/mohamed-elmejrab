@@ -9,7 +9,7 @@ summary: 'An educational mobile game designed to raise awareness of Libya’s ri
 cover: '../../assets/images/Irty.jpg'
 coverAlt: 'Irty Mobile Game poster'
 metrics:
-  - 'Tripoli & Shehhat'
+  - 'Distinctive Art Style'
   - 'Educational Quizzes'
   - 'iOS & Android'
 tools:
@@ -27,7 +27,7 @@ links:
 
 ## Overview
 
-**Irty ("My Heritage")** is an educational mobile game designed to raise awareness of Libya's rich cultural heritage among children and adolescents. Through interactive quizzes and engaging gameplay, players explore the history, landmarks, and traditions of Libya. In the demo release, players journey through two Libyan cities—Tripoli and Shehhat—learning about their cultural significance.
+**Irty ("My Heritage")** is an educational mobile game designed to raise awareness of Libya's rich cultural heritage among children and adolescents. Through interactive quizzes and engaging gameplay, players explore the history, landmarks, and traditions of Libya. In the demo release, players journey through two Libyan cities (Tripoli and Shehhat) learning about their cultural significance.
 
 ## Role & Execution
 
@@ -35,4 +35,4 @@ As **Lead Developer**, I directed the development process, programming core game
 
 ## Next Phase
 
-Feedback from the demo release is actively shaping plans to expand Irty into a full release covering additional cities and further refining its educational approach.
+Feedback from the demo release is actively shaping plans to expand Irty into a full release covering additional cities and further refining its educational approach. We are currently sourcing funding for this expansion so please get in touch if this is of interest to you.

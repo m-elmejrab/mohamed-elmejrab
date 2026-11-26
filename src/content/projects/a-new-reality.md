@@ -29,7 +29,7 @@ links:
 
 ## Role & Execution
 
-As **Production Manager**, I coordinated every stage of the shoot—scheduling and facilitating interviews with multiple guests and the host, managing location logistics, and overseeing separate shooting sessions for participants. I ensured smooth collaboration between departments, supervised on-set safety protocols, and maintained strict production timelines.
+As **Production Manager**, I coordinated every stage of the shoot. Scheduling and facilitating interviews with multiple guests and the host, managing location logistics, and overseeing separate shooting sessions for participants. I ensured smooth collaboration between departments, supervised on-set safety protocols, and maintained strict production timelines.
 
 ## Outcome
 

@@ -36,7 +36,7 @@ links:
 
 ## Role & Execution
 
-As **Lead Developer**, I managed the entire development process—programming core gameplay mechanics, designing the puzzles, and integrating visual art and sound. I also led the development team to deliver the project efficiently and on schedule.
+As **Lead Developer**, I managed the entire development process of programming core gameplay mechanics, designing the puzzles, and integrating visual art and sound. I also led the development team to deliver the project efficiently and on schedule.
 
 ## Impact
 

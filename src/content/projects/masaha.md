@@ -25,7 +25,7 @@ links:
 
 ## Overview
 
-**"Masaha"** is an innovative Libyan talk show that brings together strangers from diverse backgrounds for honest conversations about society, identity, and shared experiences. Through its distinctive format—participants converse without seeing each other—the show fosters empathy and understanding, blending serious discussion with warmth and humor.
+**"Masaha"** is an innovative Libyan talk show that brings together strangers from diverse backgrounds for honest conversations about society, identity, and shared experiences. Through its distinctive format where participants converse without seeing each other, the show fosters empathy and understanding, blending serious discussion with warmth and humor.
 
 ## Role & Execution
 
